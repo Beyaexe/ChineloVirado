@@ -24,8 +24,8 @@ Para executar o jogo localmente, é necessário ter o Node.js, as dependências 
 **1. Clone o repositório:**
 
 ```bash
-git clone https://github.com/Beyaexe/CampoMinado--ReactNative.git
-cd CampoMinado--ReactNative
+git clone https://github.com/Beyaexe/ChineloVirado.git
+cd ChineloVirado
 ```
 
 **2. Instale as dependências:**
