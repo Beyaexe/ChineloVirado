@@ -40,6 +40,8 @@ export default class App extends Component {
     }
 
     onOpenField = (row, column) => {
+        if (this.state.won || this.state.lost) return
+
         const board = cloneBoard(this.state.board)
         openField(board, row, column)
         const lost = minesExploded(board)
@@ -57,6 +59,8 @@ export default class App extends Component {
     }
 
      onSelectField = (row, column) => {
+        if (this.state.won || this.state.lost) return
+        
         const board = cloneBoard(this.state.board)
         flagField(board, row, column)
         const won = wonGame(board)

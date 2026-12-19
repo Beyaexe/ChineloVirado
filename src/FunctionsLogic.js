@@ -85,17 +85,18 @@ const safeNeighborhood = (board, row, column) => {
 //Abrir o field
 const openField = (board, row, column) => {
     const field = board[row][column]
-    if (!field.opened){
+
+    if (!field.opened && !field.flagged) {
         field.opened = true
 
-        if(field.mined){
+        if (field.mined) {
             field.exploded = true
         }
         else if (safeNeighborhood(board, row, column)) {
-            getNeighbors(board,row,column)
+            getNeighbors(board, row, column)
                 .forEach(n => openField(board, n.row, n.column))
         }
-        else{
+        else {
             const neighbors = getNeighbors(board, row, column)
             field.nearMines = neighbors.filter(n => n.mined).length
         }
@@ -119,9 +120,12 @@ const showMines = board => fields(board).filter(field => field.mined)
 
 
 //Marcar o campo com a bandeira
-const flagField = (board, row, column) =>{
+const flagField = (board, row, column) => {
     const field = board[row][column]
-    field.flagged = !field.flagged
+
+    if (!field.opened) {
+        field.flagged = !field.flagged
+    }
 }
 
 //Contar quantas bandeiras já foram usadas em jogo
